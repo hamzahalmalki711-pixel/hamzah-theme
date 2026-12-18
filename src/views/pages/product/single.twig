@@ -401,7 +401,7 @@
                                 {% if product.starting_price %} 
                                   <span class="starting-price-title">{{ trans('pages.products.starting_price') }}</span>
                                 {% endif %} 
-                                <h2 class="total-price font-bold text-xl inline-block"> {{product.starting_price ? product.starting_price|money : product.price|money }}</h2>
+                                <h2 class="total-price font-bold text-xl inline-block"> {% if product.type == 'service' and not (product.price > 0) %}السعر حسب الطلب{% else %}{{product.starting_price ? product.starting_price|money : product.price|money }}{% endif %}</h2>
                               </div>
                             </div>
 
@@ -415,6 +415,17 @@
                         </section>
                     {% endif %}
 
+{% set hz_quote = product.type == 'service' and not (product.price > 0) %}
+                    {% if hz_quote %}
+                    {% set hz_wa = theme.settings.get('hz_whatsapp', '966535759400') %}
+                    {% set hz_q = theme.settings.get('hz_quote_text', 'السلام عليكم، أبي تسعيرة لخدمة:') %}
+                    <section class="hz-quote-box bg-white p-5 rounded-md">
+                        <p class="hz-quote-box__note"><i class="sicon-info"></i> {{ theme.settings.get('hz_quote_note', 'سعر هذي الخدمة يختلف حسب حالتك. اطلب تسعيرة ونرد عليك بالرسوم والمدة قبل ما توافق.') }}</p>
+                        <a data-testid="hz-request-quote" class="hz-quote-btn hz-quote-btn--lg" href="https://wa.me/{{ hz_wa }}?text={{ (hz_q ~ ' ' ~ product.name)|url_encode }}" target="_blank" rel="noopener">
+                            <i class="sicon-whatsapp"></i><span>اطلب تسعيرة</span>
+                        </a>
+                    </section>
+                    {% else %}
                     <section class="sticky-product-bar bg-white p-5 rounded-md rounded-b-none">
                         {# Quantity #}
                         {% if product.is_hidden_quantity or product.type == 'booking' %}
@@ -454,6 +465,7 @@
                             {{ product.add_to_cart_label }}
                         </salla-add-product-button>
                     </section>
+                    {% endif %}
                     {% if product.is_giftable %}
                         <salla-gifting data-testid="store-product-gifting" class="mt-5" widget-subtitle="{{ gifting_intro }}" product-id="{{ product.id }}" {{ product.is_require_shipping ? 'physical-products' : ''  }}></salla-gifting>
                     {% endif %}
