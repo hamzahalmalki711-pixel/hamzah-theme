@@ -1,0 +1,25 @@
+{# Two entry cards: establishments and individuals. Categories come from the store. #}
+<section component-id="{{ componentId }}" data-testid="hz-audience" class="hz hz-sec hz-sec--white">
+  <div class="container">
+    <div class="hz-head hz-reveal">
+      <h2 class="hz-h2">{{ component.title|default('وش تحتاج؟') }}</h2>
+      {% if component.subtitle %}<p class="hz-lede">{{ component.subtitle }}</p>{% endif %}
+    </div>
+    <div class="hz-aud-grid">
+      <a class="hz-aud-card hz-aud-card--main hz-reveal" href="#hz-dir" data-hz-aud="org">
+        <span class="hz-aud-card__icon"><i class="sicon-store2"></i></span>
+        <h3>{{ component.org_title|default('أنا منشأة') }}</h3>
+        <p>{{ component.org_text|default('خدمات مؤسستك أو شركتك') }}</p>
+        <div class="hz-tags">{% for cat in component.org_categories %}<span>{{ cat.name }}</span>{% endfor %}</div>
+        <span class="hz-go">{{ component.org_cta|default('ادخل دليل المنشآت') }} <i class="sicon-arrow-left"></i></span>
+      </a>
+      <a class="hz-aud-card hz-reveal" href="#hz-dir" data-hz-aud="ind">
+        <span class="hz-aud-card__icon"><i class="sicon-user"></i></span>
+        <h3>{{ component.ind_title|default('أنا فرد') }}</h3>
+        <p>{{ component.ind_text|default('خدمات لك ولأسرتك') }}</p>
+        <div class="hz-tags">{% for cat in component.ind_categories %}<span>{{ cat.name }}</span>{% endfor %}</div>
+        <span class="hz-go">{{ component.ind_cta|default('ادخل دليل الأفراد') }} <i class="sicon-arrow-left"></i></span>
+      </a>
+    </div>
+  </div>
+</section>

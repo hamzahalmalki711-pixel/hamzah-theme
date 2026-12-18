@@ -1,0 +1,38 @@
+{#
+  Service directory: audience tabs -> category accordions -> the category's products,
+  loaded from Salla when a category is opened. Price-0 services render a WhatsApp
+  "request a quote" button (see product-card.js), priced digital products keep "add to cart".
+#}
+<section component-id="{{ componentId }}" id="hz-dir" data-testid="hz-directory" class="hz hz-sec hz-dir">
+  <div class="container">
+    <div class="hz-head hz-reveal">
+      <h2 class="hz-h2">{{ component.title|default('دليل الخدمات') }}</h2>
+      <p class="hz-lede">{{ component.subtitle|default('اختر نوعك، بعدها القسم، بعدها الخدمة.') }}</p>
+    </div>
+
+    <div class="hz-dir__tabs" role="tablist">
+      <button type="button" role="tab" class="hz-tab is-active" data-hz-tab="org" aria-selected="true"><i class="sicon-store2"></i> {{ component.org_label|default('أنا منشأة') }}</button>
+      <button type="button" role="tab" class="hz-tab" data-hz-tab="ind" aria-selected="false"><i class="sicon-user"></i> {{ component.ind_label|default('أنا فرد') }}</button>
+    </div>
+
+    {% for aud in ['org', 'ind'] %}
+      {% set cats = aud == 'org' ? component.org_categories : component.ind_categories %}
+      <div class="hz-dir__panel {{ loop.first ? 'is-active' : '' }}" data-hz-panel="{{ aud }}" role="tabpanel">
+        {% if cats|length %}
+          {% for cat in cats %}
+            <details class="hz-cat hz-reveal" data-hz-cat="{{ cat.id }}" {{ loop.first and aud == 'org' ? 'open' : '' }}>
+              <summary>
+                <span class="hz-cat__name">{% if cat.image %}<img src="{{ cat.image }}" alt="" width="32" height="32" loading="lazy">{% endif %}{{ cat.name }}</span>
+                <span class="hz-cat__plus" aria-hidden="true"></span>
+              </summary>
+              <div class="hz-cat__body" data-hz-source="{{ cat.id }}"></div>
+              <a class="hz-cat__link" href="{{ cat.url }}">{{ component.category_link_label|default('صفحة القسم كاملة') }} <i class="sicon-arrow-left"></i></a>
+            </details>
+          {% endfor %}
+        {% else %}
+          <p class="hz-empty">اختر تصنيفات هذا القسم من إعدادات العنصر في محرر التصميم.</p>
+        {% endif %}
+      </div>
+    {% endfor %}
+  </div>
+</section>

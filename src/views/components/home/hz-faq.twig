@@ -1,0 +1,17 @@
+{# FAQ accordion. #}
+<section component-id="{{ componentId }}" id="hz-faq" data-testid="hz-faq" class="hz hz-sec hz-sec--white">
+  <div class="container hz-faq">
+    <div class="hz-head hz-reveal">
+      <h2 class="hz-h2">{{ component.title|default('الأسئلة الشائعة') }}</h2>
+      {% if component.subtitle %}<p class="hz-lede">{{ component.subtitle }}</p>{% endif %}
+    </div>
+    <div class="hz-faq__list">
+      {% for f in component.faqs %}
+        <details class="hz-qa hz-reveal" {{ loop.first ? 'open' : '' }}>
+          <summary>{{ f.question }}<span class="hz-cat__plus" aria-hidden="true"></span></summary>
+          <p>{{ f.answer }}</p>
+        </details>
+      {% endfor %}
+    </div>
+  </div>
+</section>

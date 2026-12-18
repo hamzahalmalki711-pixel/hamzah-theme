@@ -1,0 +1,24 @@
+{# Monthly plans. Display only: subscription is arranged on WhatsApp, no recurring charge. #}
+{% set wa = theme.settings.get('hz_whatsapp', '966535759400') %}
+<section component-id="{{ componentId }}" id="hz-plans" data-testid="hz-plans" class="hz hz-sec">
+  <div class="container">
+    <div class="hz-head hz-reveal">
+      <h2 class="hz-h2">{{ component.title|default('باقات المنشآت الشهرية') }}</h2>
+      {% if component.subtitle %}<p class="hz-lede">{{ component.subtitle }}</p>{% endif %}
+    </div>
+    <div class="hz-plans">
+      {% for p in component.plans %}
+        <div class="hz-plan hz-reveal {{ p.featured ? 'is-best' : '' }}">
+          {% if p.featured %}<span class="hz-plan__badge">{{ component.best_label|default('الأكثر طلبًا') }}</span>{% endif %}
+          <h3>{{ p.name }}</h3>
+          <div class="hz-plan__price"><b>{{ p.price }}</b> <small>{{ p.period|default('ر.س / شهريًا') }}</small></div>
+          <ul>
+            {% for line in p.features|split("\n") %}{% if line|trim %}<li><i class="sicon-check"></i>{{ line|trim }}</li>{% endif %}{% endfor %}
+          </ul>
+          <a class="hz-btn {{ p.featured ? 'hz-btn--gold' : 'hz-btn--green' }}" href="https://wa.me/{{ wa }}?text={{ ('السلام عليكم، أبي أشترك في باقة ' ~ p.name ~ ' الشهرية')|url_encode }}" target="_blank" rel="noopener"><i class="sicon-whatsapp"></i> {{ component.button_label|default('اشترك عبر واتساب') }}</a>
+        </div>
+      {% endfor %}
+    </div>
+    {% if component.note %}<p class="hz-note">{{ component.note }}</p>{% endif %}
+  </div>
+</section>

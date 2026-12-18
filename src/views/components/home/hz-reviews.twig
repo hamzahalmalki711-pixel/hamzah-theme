@@ -1,0 +1,26 @@
+{#
+  Reviews: links to the real source (Haraj). Optional quotes are shown only if the merchant
+  enters them, so nothing is shown that the merchant did not add.
+#}
+<section component-id="{{ componentId }}" data-testid="hz-reviews" class="hz hz-sec">
+  <div class="container">
+    <div class="hz-rev hz-reveal">
+      <div>
+        <h2 class="hz-h2">{{ component.title|default('تقييمات عملائنا') }}</h2>
+        {% if component.text %}<p>{{ component.text }}</p>{% endif %}
+      </div>
+      {% if component.source_url %}
+        <a class="hz-btn hz-btn--gold" href="{{ component.source_url }}" target="_blank" rel="noopener">{{ component.button_label|default('شوف التقييمات') }} <i class="sicon-arrow-left"></i></a>
+      {% endif %}
+    </div>
+    {% if component.quotes|length %}
+      <div class="hz-quotes">
+        {% for q in component.quotes %}
+          {% if q.text %}
+            <figure class="hz-quote hz-reveal"><blockquote>{{ q.text }}</blockquote>{% if q.name %}<figcaption>{{ q.name }}</figcaption>{% endif %}</figure>
+          {% endif %}
+        {% endfor %}
+      </div>
+    {% endif %}
+  </div>
+</section>

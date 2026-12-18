@@ -1,0 +1,14 @@
+{# How we work: numbered steps. #}
+<section component-id="{{ componentId }}" data-testid="hz-steps" class="hz hz-sec hz-sec--white">
+  <div class="container">
+    <div class="hz-head hz-reveal">
+      <h2 class="hz-h2">{{ component.title|default('كيف نشتغل') }}</h2>
+      {% if component.subtitle %}<p class="hz-lede">{{ component.subtitle }}</p>{% endif %}
+    </div>
+    <ol class="hz-steps">
+      {% for s in component.steps %}
+        <li class="hz-step hz-reveal"><span class="hz-step__n">{{ loop.index }}</span><h3>{{ s.title }}</h3><p>{{ s.text }}</p></li>
+      {% endfor %}
+    </ol>
+  </div>
+</section>

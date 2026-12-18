@@ -1,0 +1,51 @@
+{#
+  Hamzah hero: headline, two CTAs, stats and the "ملف طلبك" folder with live store search
+  and two audience buttons. All texts are editable from the theme editor.
+#}
+{% set wa = theme.settings.get('hz_whatsapp', '966535759400') %}
+{% set quote = theme.settings.get('hz_quote_text', 'السلام عليكم، أبي تسعيرة لخدمة:') %}
+<section component-id="{{ componentId }}" data-testid="hz-hero" class="hz hz-hero">
+  <div class="hz-hero__glow" aria-hidden="true"></div>
+  <div class="container hz-hero__grid">
+    <div class="hz-hero__copy hz-reveal">
+      {% if component.badge %}<span class="hz-pill">{{ component.badge }}</span>{% endif %}
+      <h1 class="hz-hero__title">{{ component.title_main|default('معاملاتك علينا…') }} <span>{{ component.title_accent|default('وراحتك عليك') }}</span></h1>
+      {% if component.subtitle %}<p class="hz-hero__sub">{{ component.subtitle }}</p>{% endif %}
+      <div class="hz-hero__ctas">
+        <a class="hz-btn hz-btn--gold" href="{{ component.primary_url ?: '#hz-dir' }}">{{ component.primary_label|default('تصفح الخدمات') }}</a>
+        <a class="hz-btn hz-btn--ghost" href="https://wa.me/{{ wa }}?text={{ component.wa_message|default('السلام عليكم يا حمزة')|url_encode }}" target="_blank" rel="noopener">
+          <i class="sicon-whatsapp"></i> {{ component.wa_label|default('تواصل واتساب') }}
+        </a>
+      </div>
+      {% if component.stats|length %}
+        <div class="hz-stats">
+          {% for s in component.stats %}
+            <div class="hz-stat"><b data-hz-count="{{ s.value }}">{{ s.value }}</b><span>{{ s.label }}</span></div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    </div>
+
+    <div class="hz-folder hz-reveal" data-tab="{{ component.folder_tab|default('ملف طلبك') }}">
+      <span class="hz-folder__tab">{{ component.folder_tab|default('ملف طلبك') }}</span>
+      <h2 class="hz-folder__title">{{ component.folder_title|default('وش تبي تخلص اليوم؟') }}</h2>
+      <p class="hz-folder__hint">{{ component.folder_hint|default('ابحث مباشرة أو اختر نوعك ونوصلك للخدمة.') }}</p>
+      <div class="hz-folder__search">
+        <salla-search inline oval height="48"></salla-search>
+      </div>
+      <div class="hz-folder__aud">
+        <a href="{{ component.org_url ?: '#hz-dir' }}" data-hz-aud="org"><i class="sicon-store2"></i><b>{{ component.org_label|default('خدمات المنشآت') }}</b><small>{{ component.org_hint }}</small></a>
+        <a href="{{ component.ind_url ?: '#hz-dir' }}" data-hz-aud="ind"><i class="sicon-user"></i><b>{{ component.ind_label|default('خدمات الأفراد') }}</b><small>{{ component.ind_hint }}</small></a>
+      </div>
+      {% if component.chips|length %}
+        <div class="hz-chips">
+          {% for c in component.chips %}
+            {% if c.name %}
+              <a href="https://wa.me/{{ wa }}?text={{ (quote ~ ' ' ~ c.name)|url_encode }}" target="_blank" rel="noopener">{{ c.name }}</a>
+            {% endif %}
+          {% endfor %}
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</section>
